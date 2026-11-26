@@ -1171,6 +1171,41 @@ function LuarAnimation({ art }) {
 }
 
 // ============================================================
+// PINTINHAS — the empty pencil circles Miguel drew under the pumpkins fill with black dots
+// ============================================================
+// Six circles along the bottom of the sheet are only pencil. One by one, smallest to biggest,
+// each fills with the palette's black, like the dots on the big pumpkin; they hold, fade and
+// start again. Multiplied over the photo, so the pencil line stays visible. The seventh, tiny
+// circle was already filled in by the child and is left alone.
+// cx, cy, rx, ry in image pixels (PINTINHAS_SIZE), rot in degrees; listed in filling order.
+const PINTINHAS_SIZE = { w: 2109, h: 3000 };
+const PINTINHAS_CIRCLES = [
+  { cx: 1177, cy: 2628, rx: 36,  ry: 58, rot: 28 },
+  { cx: 948,  cy: 2448, rx: 43,  ry: 61, rot: 22 },
+  { cx: 1026, cy: 2819, rx: 84,  ry: 60, rot: -42 },
+  { cx: 1600, cy: 2702, rx: 92,  ry: 74, rot: -28 },
+  { cx: 1304, cy: 2759, rx: 108, ry: 68, rot: -36 },
+  { cx: 1824, cy: 2725, rx: 116, ry: 85, rot: -30 }
+];
+
+function PintinhasAnimation({ art }) {
+  const ink = art.palette[art.palette.length - 1];
+  return (
+    <div className="anim-layer pintinhas-stage" aria-hidden>
+      <img src={art.src} alt="" className="anim-img" />
+      <svg className="pintinhas-svg" viewBox={`0 0 ${PINTINHAS_SIZE.w} ${PINTINHAS_SIZE.h}`} preserveAspectRatio="none">
+        {PINTINHAS_CIRCLES.map((c, i) => (
+          <g key={i} transform={`translate(${c.cx} ${c.cy}) rotate(${c.rot})`}>
+            <ellipse className="pintinhas-dot" rx={c.rx} ry={c.ry} fill={ink}
+              style={{ animationDelay: `${1 + i * 1.3}s` }} />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+// ============================================================
 // Export to window
 // ============================================================
 window.ANIMS = {
@@ -1202,7 +1237,8 @@ window.ANIMS = {
   risco: RiscoAnimation,
   piscadela: PiscadelaAnimation,
   pendulo: PenduloAnimation,
-  luar: LuarAnimation
+  luar: LuarAnimation,
+  pintinhas: PintinhasAnimation
 };
 
 Object.assign(window, {
@@ -1212,5 +1248,5 @@ Object.assign(window, {
   PortalAnimation, TeiaAnimation, PalitosAnimation, RelogioAnimation,
   RasgaColaAnimation, MeioDeMimAnimation, MaeMargaridaAnimation, AgenteSecretoAnimation, OutonoAnimation,
   FlorestaAnimation, CrescerAnimation, EnfeitesAnimation, PassaroAnimation, RiscoAnimation,
-  PiscadelaAnimation, PenduloAnimation, LuarAnimation
+  PiscadelaAnimation, PenduloAnimation, LuarAnimation, PintinhasAnimation
 });

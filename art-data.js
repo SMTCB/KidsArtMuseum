@@ -575,6 +575,35 @@ window.ART = [
           { x: 35, y: 80, label: "Asa roxa e rosa", detail: "Pintada às riscas" }
         ] }
     ]
+  },
+  {
+    id: "aboboras",
+    title: "As Abóboras do Miguel",
+    artist: "Miguel",
+    age: 6,
+    year: 2026,
+    signature: "Miguel Kusama",
+    src: "assets/art/aboboras/photo.jpeg",
+    w: 2109, h: 3000,
+    bg: "#c55825",
+    palette: ["#c55825", "#8e4d1a", "#23170a"],
+    anim: "pintinhas",
+    dots: [
+      { x: 43, y: 37, label: "Abóbora gigante", detail: "Com uma mancha preta enorme" },
+      { x: 34, y: 61, label: "As bolinhas", detail: "Desenhadas a lápis, uma a uma" },
+      { x: 84, y: 64, label: "Pintas pretas", detail: "Como as da Yayoi Kusama" },
+      { x: 80, y: 42, label: "A assinatura", detail: "Agora o Miguel é Kusama" }
+    ],
+    views: [
+      { label: "Frente" },
+      { label: "Verso", src: "assets/art/aboboras/views/2.jpeg", w: 2183, h: 3000,
+        dots: [
+          { x: 52, y: 14, label: "O nome dela", detail: "Yayoi Kusama, a pintora" },
+          { x: 41, y: 41, label: "Abóbora amarela", detail: "Cheia de pintas pretas" },
+          { x: 63, y: 50, label: "A bola gigante", detail: "Vermelha, pendurada no ar" },
+          { x: 41, y: 64, label: "À beira-mar", detail: "Uma abóbora a ver o mar" }
+        ] }
+    ]
   }
 ];
 
@@ -585,5 +614,6 @@ window.HALLWAY_ORDER = [
   "portal", "casaaranhas",
   "rasgacola", "meiodemim", "maemargarida", "agentesecreto",
   "sernormal", "outono", "floresta", "outonomuna", "passaro",
-  "autoretratomuna", "autoretratoverde", "enfeitesnatal"
+  "autoretratomuna", "autoretratoverde", "enfeitesnatal",
+  "aboboras"
 ];

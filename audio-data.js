@@ -13,6 +13,11 @@
 // Cada ficheiro fica na pasta da obra: assets/art/<id>/audio.mp3. Ver docs/design/AUDIO_AND_COMMENTS.md.
 // ============================================================
 window.AUDIO = {
+  "aboboras": {
+    src:  "assets/art/aboboras/audio.mp3",
+    secs: 25,
+    text: "São abóboras como uma pintora, quando os pais dela trabalhavam muito e ela, quando olhava, e sentava-se no seu jardim e pensava com abóboras com pintinhas pretas e já acabei."
+  },
   "miro": {
     src:  "assets/art/miro/audio.mp3",
     secs: 25

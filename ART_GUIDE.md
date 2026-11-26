@@ -25,14 +25,14 @@ Every piece is one entry in `window.ART` (inside `art-data.js`). The schema is f
   anim:      "miro",                  // key into window.ANIMS (see §5)
   medium:    "Barro e palitos",       // OPTIONAL — only if non-paint (clay, collage…)
   interactive: "paint-rainbow",       // OPTIONAL — only if anim is interactive
-  views:     [{ label: "De cima" }],  // OPTIONAL — 3D pieces only, see "Several views" below
+  views:     [{ label: "De cima" }],  // OPTIONAL — 3D pieces or a sheet with a back, see "Several views" below
   dots: [                             // 3–4 discovery hotspots (see §6)
     { x: 32, y: 22, label: "Olho amarelo", detail: "Um olho que pisca" }
   ]
 }
 ```
 
-**Several views (3D pieces only, [ADR-0019](docs/decisions/0019-artwork-views.md)).** `views` is a list of angles shown as chips under the frame. The first entry is the main photo and carries only a `label` (`src`, `w`, `h`, `dots` come from the piece). Each later entry is `{ label, src, w, h, dots }`: its own photo, size and 3–4 dots. Extra photos live in `assets/art/<id>/views/<n>.jpeg`. The `anim` runs on the main view only; the wall, thumbnails, postal and album use the main photo. Leave the field out for a flat work.
+**Several views (3D pieces, [ADR-0019](docs/decisions/0019-artwork-views.md); a sheet whose back is part of the work, [ADR-0020](docs/decisions/0020-views-for-the-back-of-a-sheet.md)).** `views` is a list of angles or sides shown as chips under the frame. The first entry is the main photo and carries only a `label` (`src`, `w`, `h`, `dots` come from the piece). Each later entry is `{ label, src, w, h, dots }`: its own photo, size and 3–4 dots. Extra photos live in `assets/art/<id>/views/<n>.jpeg`. The `anim` runs on the main view only; the wall, thumbnails, postal and album use the main photo. For a back, the labels are "Frente" and "Verso". Leave the field out for a flat work with nothing on the back worth showing.
 
 Then append the new `id` to `window.HALLWAY_ORDER` at the bottom of the file, and the Parede de Galeria hangs it automatically.
 
@@ -126,6 +126,7 @@ This is the **creative layer** — the thing that happens when you click into a 
 | `piscadela` | Lids cut from a clean patch of the photo's own paper come down over the drawn eyes, hold, and go back up: a half-second blink every 3.5 s | A face with separate, round eyes someone said blink. Eye boxes and lid patch are `PISCADELA_EYES` and `PISCADELA_LID` in `art-animations.jsx` — re-measure for a new drawing |
 | `pendulo` | Only the hanging cut-out, a transparent PNG cut from the photo, swings ±4° about the hole of its string (3.2 s a side); the board behind stays still | A cut-out hung from a string in front of a board. Box and pivot are `PENDULO_PART`, the cut-out is `parts/forma.png` and `parts/fundo.jpeg` the same box with the board filled in from its own texture — re-measure and re-cut for a new piece |
 | `luar` | A ring of the halo's own colour (from `palette`) brightens round a drawn moon and fades (5 s); the moon itself stays clear | A moon or sun with a halo the child drew round it. Centre, radius and palette entry are `LUAR` in `art-animations.jsx` — re-measure for a new drawing |
+| `pintinhas` | The empty pencil circles the child drew fill one by one with the palette's black, smallest to biggest, hold and fade (16 s) | A drawing with empty circles or shapes that echo something painted. Circles are `PINTINHAS_CIRCLES` in `art-animations.jsx` (image pixels) — re-measure for a new drawing |
 
 **Default to reuse, but only when it is a genuine fit.** A new "talking head" should use `portrait`, not a new function. A new collage should try `mbappe` or `luna` first. If the only match is a generic routine (a spotlight, sparkles, notes), the piece deserves its own: see §5b.
 
@@ -196,7 +197,7 @@ assets/art/<id>/
 ├── thumb-960.jpeg ←   no schema field: `gallery-core.jsx` derives the `srcset` from `src`
 ├── audio.mp3      ← the audio description (optional); listed in audio-data.js
 ├── reference.jpg  ← a reference image some routines need (e.g. sunflowers); optional
-├── views/         ← extra angles of a 3D piece, `<n>.jpeg` (optional, `views` in §1)
+├── views/         ← extra angles of a 3D piece, or the back of a sheet, `<n>.jpeg` (optional, `views` in §1)
 └── parts/         ← transparent PNGs cut for an animation (optional, see §5b)
 ```
 

@@ -677,13 +677,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Moderno — thin black edge, wide white passe-partout; the work is shown whole, not cropped */
 .gw-piece-meiodemim .gw-frame,
 .gw-piece-floresta .gw-frame,
-.gw-piece-autoretratomuna .gw-frame { padding: 1.6%; background: #161616; }
+.gw-piece-autoretratomuna .gw-frame,
+.gw-piece-aboboras .gw-frame { padding: 1.6%; background: #161616; }
 .gw-piece-meiodemim .gw-mat,
 .gw-piece-floresta .gw-mat,
-.gw-piece-autoretratomuna .gw-mat { padding: 8%; background: #fbfaf7; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+.gw-piece-autoretratomuna .gw-mat,
+.gw-piece-aboboras .gw-mat { padding: 8%; background: #fbfaf7; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
 .gw-piece-meiodemim .gw-img,
 .gw-piece-floresta .gw-img,
-.gw-piece-autoretratomuna .gw-img { object-fit: contain; filter: drop-shadow(0 0 0.5px rgba(0,0,0,0.35)); }
+.gw-piece-autoretratomuna .gw-img,
+.gw-piece-aboboras .gw-img { object-fit: contain; filter: drop-shadow(0 0 0.5px rgba(0,0,0,0.35)); }
 
 /* Sem moldura — the work alone, floating off the wall */
 .gw-piece-agentesecreto .gw-frame {
@@ -844,7 +847,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* looks that show the work whole inside a wide mat keep a hairline round the photo */
 .gw-piece-meiodemim .zm-frame,
 .gw-piece-floresta .zm-frame,
-.gw-piece-autoretratomuna .zm-frame { box-shadow: 0 0 0 1px rgba(0,0,0,0.3); }
+.gw-piece-autoretratomuna .zm-frame,
+.gw-piece-aboboras .zm-frame { box-shadow: 0 0 0 1px rgba(0,0,0,0.3); }
 
 /* Angles of a 3D piece (ADR-0019): a row of chips under the frame */
 .zm-views { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -2894,3 +2898,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   .luar-glow { animation-duration: 9s; }
 }
+
+/* ============================================================
+   === pintinhas animation === (As Abóboras do Miguel)
+   One 16 s loop per circle, 1.3 s apart: the black dot swells inside its pencil circle,
+   stays, and fades. Opacity and transform only.
+   ============================================================ */
+.pintinhas-svg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.pintinhas-dot {
+  opacity: 0;
+  animation: pintinhasEncher 16s ease-in-out infinite backwards;
+}
+@keyframes pintinhasEncher {
+  0%        { opacity: 0;    transform: scale(0.15); }
+  10%, 60%  { opacity: 0.92; transform: scale(1); }
+  70%, 100% { opacity: 0;    transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pintinhas-dot { animation: pintinhasCalmo 8s ease-in-out infinite; animation-delay: 0s !important; }
+}
+@keyframes pintinhasCalmo { 0%, 100% { opacity: 0; } 40%, 60% { opacity: 0.92; } }

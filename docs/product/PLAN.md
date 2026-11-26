@@ -2,7 +2,7 @@
 title: Plan
 status: canonical
 owner: SMTCB
-last_reviewed: 2026-11-14
+last_reviewed: 2026-11-26
 review_cycle: 30d
 supersedes:
   - docs/archive/ROADMAP-2026-08-22.md
@@ -388,6 +388,7 @@ reuse a retired one.
 | QUA-16 | The piece keeps its wall frame on its page and in the Sala | S | `done` | 2026-11-14. QUA-15 drew one neutral plate (white mount, black edge) for every piece, so the frame changed when a piece was opened, which looked like a mistake. The page and the Sala now hang the photo in the frame it wears on the wall: `FramedPlate` in `gallery-core.jsx` reuses the `gw-piece-<id>` frame looks and fits the whole frame to the screen. Checked on all 24 pieces on a phone and a desktop, and on the angle chips of the 3D pieces. Look in [IDENTITY](../design/IDENTITY.md) §2. |
 | MUS-18 | Several views of a 3D piece (`views`) + first 3D work | S | `done` | 2026-11-03. [ADR-0019](../decisions/0019-artwork-views.md): optional `views` field, chips under the frame in `ZoomModal` (`gallery-core.jsx`), each angle with its own dots; wall, postal and album keep the main photo. First piece: Miguel's *Na Floresta do Outono...* (4 angles, `floresta` routine: the dried plant, a transparent cut-out in `parts/planta.png`, sways about its glued base). ART_GUIDE §1, §5a, §7 updated. Not covered: the `views` photos are not in the printed album or the EPUB. |
 | MUS-19 | Replace three generic routines with per-drawing ones | M | `done` | 2026-11-14, with `animar-obra`. *O Senhor Vermelho* `miro` → `piscadela` (both eyes blink, every 3.5 s, under lids cut from the photo's own blue paper; its dot already said "Um olho que pisca"; audio kept). *Forma Azul (pendículo)* `matisse` → `pendulo` (only the cut-out swings about its string's hole; `parts/forma.png` + `parts/fundo.jpeg`; the old routine swung the whole photo, cardboard included). *LUNA* `luna` → `luar` (the yellow halo Manuel drew round the moon lights up; made stronger and the moon's dot moved off it after the first try read as "does nothing" on a phone). Dots moved off the moving parts, Forma Azul now has 3; boxes in `check-dots.js`. The old routines stay registered, unused. |
+| MUS-20 | The back of a sheet as a view, and the `pintinhas` routine | S | `done` | 2026-11-26. [ADR-0020](../decisions/0020-views-for-the-back-of-a-sheet.md): *As Abóboras do Miguel* shows "Frente" and "Verso" with the existing `views` field. New routine `pintinhas` fills the empty pencil circles the child drew. |
 | UPL-11 | Add a piece without a terminal (owner-run intake) | L | `done` | ADR-0017 layer 3, 2026-10-14. `Nova obra.cmd` / `npm run intake` opens a local form (`scripts/intake-server.js`, 127.0.0.1 only) that optimizes the photo and writes `intake/<name>.jpeg/.md/.mp3`. Claude still does palette, dots, `anim` and the commit (`animar-obra` stays the quality path). |
 
 ### POD — Physical products
@@ -559,3 +560,4 @@ gets rewritten against what they actually say, and Horizon 5 gets sequenced from
 | ADR-0018 (2026-10-24) | Test a printed album by hand before any store | POD-01 generator done (Miguel: 13 works, 40 pages); POD-02 gift albums, POD-03 `livro.html`, POD-04 print-ready files, POD-05 the guided `/FMBART_Museu` skill and POD-06 `livro.epub` for Livros done. Next: manual pre-orders to the testing families. |
 | QUA-15 (2026-11-14) | Opening a piece should not change the room | The artwork's page and the Sala de Experimentação moved from dark overlays to the light catalogue page the owner chose from three mock-ups. |
 | QUA-16 (2026-11-14) | The frame should not change when a piece opens | The page and the Sala use the piece's own wall frame instead of one neutral plate. |
+| MUS-20 (2026-11-26) | A new work whose back is part of it | Front and back on the artwork's page; ADR-0020. |
