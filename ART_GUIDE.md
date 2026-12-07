@@ -127,6 +127,12 @@ This is the **creative layer** — the thing that happens when you click into a 
 | `pendulo` | Only the hanging cut-out, a transparent PNG cut from the photo, swings ±4° about the hole of its string (3.2 s a side); the board behind stays still | A cut-out hung from a string in front of a board. Box and pivot are `PENDULO_PART`, the cut-out is `parts/forma.png` and `parts/fundo.jpeg` the same box with the board filled in from its own texture — re-measure and re-cut for a new piece |
 | `luar` | A ring of the halo's own colour (from `palette`) brightens round a drawn moon and fades (5 s); the moon itself stays clear | A moon or sun with a halo the child drew round it. Centre, radius and palette entry are `LUAR` in `art-animations.jsx` — re-measure for a new drawing |
 | `pintinhas` | The empty pencil circles the child drew fill one by one with the palette's black, smallest to biggest, hold and fade (16 s) | A drawing with empty circles or shapes that echo something painted. Circles are `PINTINHAS_CIRCLES` in `art-animations.jsx` (image pixels) — re-measure for a new drawing |
+| `brincar` | The family hops one after another, as in a game, cut from the sheet over a clean copy of it (7.5 s) | Separate figures standing in a row on plain paper; re-measure the boxes and re-cut `parts/` for another drawing |
+| `piruetas` | One shape at a time lifts off the page, turns once and settles back; the field's colour shows in the gap (15 s) | A composition of flat coloured shapes; re-trace the corners in `PIRUETAS_FORMAS` |
+| `chapeus` | The hats the people wear lift and tip, one after another, as a hello (7.5 s) | Drawn hats with plain paper above them; re-measure `CHAPEUS` and re-cut `parts/` |
+| `troca` | The cut-out portraits trade places clockwise, from one coloured paper to the next (14 s) | A Pop-Art grid of cut-outs on separate backgrounds; re-measure `TROCA` |
+| `coracoes` | The hearts drawn round the scene beat one after another, going round (8 s) | A ring of separate drawn hearts; re-trace the outlines in `CORACOES` |
+| `spinjitzu` | One ninja at a time spins on the spot inside rings of its own colour (10 s) | Ninjago-style fighters drawn apart on plain paper; re-measure `SPINJITZU` and re-cut `parts/` |
 
 **Default to reuse, but only when it is a genuine fit.** A new "talking head" should use `portrait`, not a new function. A new collage should try `mbappe` or `luna` first. If the only match is a generic routine (a spotlight, sparkles, notes), the piece deserves its own: see §5b.
 

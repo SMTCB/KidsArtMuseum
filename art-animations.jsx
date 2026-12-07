@@ -1206,6 +1206,214 @@ function PintinhasAnimation({ art }) {
 }
 
 // ============================================================
+// Parts shared by the routines below: a box in % of the image
+// ============================================================
+const partSrc = (art, file) => art.src.replace(/[^/]+$/, "parts/" + file);
+const partBox = (b) => ({ left: b.l + "%", top: b.t + "%", width: b.w + "%", height: b.h + "%" });
+
+// ============================================================
+// BRINCAR — the five people of Manuel's family hop one after another, as in a game
+// ============================================================
+// Cut from the photo (parts/), over a clean copy of their sheet (parts/folha.jpeg).
+// Left to right: Miguel, Eu, Mãe, Pai, Mano. The written names stay where they are.
+const BRINCAR_FOLHA = { l: 15.93, t: 23.5, w: 72.98, h: 46.14 };
+const BRINCAR_FAMILIA = [
+  { file: "miguel.png", l: 16.35, t: 38.09, w: 19.35, h: 29.5, tilt: -4 },
+  { file: "eu.png",     l: 27.69, t: 35.8, w: 27.69, h: 30.05, tilt: 4 },
+  { file: "mae.png",    l: 38.78, t: 36.04, w: 20.68, h: 29.18, tilt: -4 },
+  { file: "pai.png",    l: 50.96, t: 35.88, w: 22.27, h: 26.66, tilt: 4 },
+  { file: "mano.png",   l: 71.14, t: 23.9, w: 17.35, h: 45.35, tilt: -4 }
+];
+
+function BrincarAnimation({ art }) {
+  return (
+    <div className="anim-layer brincar-stage" aria-hidden>
+      <img src={art.src} alt="" className="anim-img" />
+      <img src={partSrc(art, "folha.jpeg")} alt="" className="brincar-folha" style={partBox(BRINCAR_FOLHA)} />
+      {BRINCAR_FAMILIA.map((f, i) => (
+        <img key={f.file} src={partSrc(art, f.file)} alt="" className="brincar-fig"
+          style={{ ...partBox(f), "--tilt": f.tilt + "deg", animationDelay: i * 1.5 + "s" }} />
+      ))}
+    </div>
+  );
+}
+
+// ============================================================
+// PIRUETAS — one shape at a time lifts off the page, spins once and settles back
+// ============================================================
+// Corners and spin centre in image pixels (PIRUETAS_SIZE). Each shape is the photo itself,
+// clipped; `hole` is the palette colour of the field around it, shown while it is in the air.
+const PIRUETAS_SIZE = { w: 778, h: 1111 };
+const PIRUETAS_FORMAS = [
+  { pts: [[583,727],[688,731],[625,836]], c: [632,765], hole: 0 },
+  { pts: [[377,562],[477,618],[398,649]], c: [417,610], hole: 1 },
+  { pts: [[121,924],[261,931],[270,1092],[120,1090]], c: [193,1009], hole: 0 },
+  { pts: [[510,662],[564,724],[497,778],[505,720]], c: [524,721], hole: 1 },
+  { pts: [[440,933],[525,937],[525,940],[604,946],[598,1006],[590,1088],[515,1086],[434,1078]], c: [520,1012], hole: 0 }
+];
+
+function PiruetasAnimation({ art }) {
+  const pc = ([x, y]) => `${(x / PIRUETAS_SIZE.w) * 100}% ${(y / PIRUETAS_SIZE.h) * 100}%`;
+  return (
+    <div className="anim-layer piruetas-stage" aria-hidden>
+      <img src={art.src} alt="" className="anim-img" />
+      {PIRUETAS_FORMAS.map((f, i) => {
+        const clip = `polygon(${f.pts.map(pc).join(", ")})`;
+        const delay = i * 3 + "s";
+        return (
+          <React.Fragment key={i}>
+            <div className="piruetas-hole" style={{ clipPath: clip, background: art.palette[f.hole], animationDelay: delay }} />
+            <div className="piruetas-shape" style={{
+              clipPath: clip, backgroundImage: `url("${art.src}")`,
+              transformOrigin: pc(f.c), animationDelay: delay
+            }} />
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+}
+
+// ============================================================
+// CHAPÉUS — the three hats in Maninhos are tipped, one after another, as a hello
+// ============================================================
+// Crown, red hat and horns: each cut from the photo, over a patch of the squared paper.
+const CHAPEUS = [
+  { name: "coroa",  paper: { l: 12.25, t: 17.91, w: 19.88, h: 23.58 },  hat: { l: 12.5, t: 18.2, w: 19.38, h: 22.99 },  origin: "80% 95%", tilt: -12 },
+  { name: "chapeu", paper: { l: 41.88, t: 15.55, w: 27.31, h: 24.25 }, hat: { l: 42.13, t: 15.84, w: 26.81, h: 23.66 }, origin: "85% 90%", tilt: -10 },
+  { name: "cornos", paper: { l: 69.13, t: 21.44, w: 12, h: 14.44 }, hat: { l: 69.38, t: 21.74, w: 11.5, h: 13.85 }, origin: "85% 95%", tilt: -12 }
+];
+
+function ChapeusAnimation({ art }) {
+  return (
+    <div className="anim-layer chapeus-stage" aria-hidden>
+      <img src={art.src} alt="" className="anim-img" />
+      {CHAPEUS.map((c) => (
+        <img key={c.name} src={partSrc(art, c.name + "-papel.jpeg")} alt="" className="chapeus-paper" style={partBox(c.paper)} />
+      ))}
+      {CHAPEUS.map((c, i) => (
+        <img key={c.name} src={partSrc(art, c.name + ".png")} alt="" className="chapeus-hat"
+          style={{ ...partBox(c.hat), transformOrigin: c.origin, "--tilt": c.tilt + "deg", animationDelay: i * 2.5 + "s" }} />
+      ))}
+    </div>
+  );
+}
+
+// ============================================================
+// TROCA — the four Manuels cut out of the Pop-Art sheet trade places, clockwise
+// ============================================================
+// `at` is where each one stands (bottom centre, image pixels, TROCA_SIZE), listed clockwise
+// from the top left. Each cut-out visits the other three places and comes home.
+const TROCA_SIZE = { w: 1600, h: 1128 };
+const TROCA = [
+  { name: "ninja",   at: [515, 535],   paper: { l: 19, t: 4.17, w: 26.31, h: 45.03 },   fig: { l: 19.69, t: 5.14, w: 24.94, h: 43.09 } },
+  { name: "roxo",    at: [1205, 525],  paper: { l: 63.19, t: 6.21, w: 24.5, h: 41.58 },    fig: { l: 63.88, t: 7.18, w: 23.13, h: 39.63 } },
+  { name: "pirata",  at: [1250, 1055], paper: { l: 65.56, t: 50.27, w: 25.25, h: 43.79 },  fig: { l: 66.25, t: 51.24, w: 23.81, h: 41.84 } },
+  { name: "amarelo", at: [495, 1087],  paper: { l: 17.13, t: 50.44, w: 27.81, h: 47.16 }, fig: { l: 17.81, t: 51.42, w: 26.44, h: 45.21 } }
+];
+
+function TrocaAnimation({ art }) {
+  // Moves are % of the whole image, because each cut-out sits in a full-size wrapper.
+  const move = (i) => {
+    const vars = {};
+    [1, 2, 3].forEach((step) => {
+      const to = TROCA[(i + step) % TROCA.length].at;
+      vars["--x" + step] = ((to[0] - TROCA[i].at[0]) / TROCA_SIZE.w) * 100 + "%";
+      vars["--y" + step] = ((to[1] - TROCA[i].at[1]) / TROCA_SIZE.h) * 100 + "%";
+    });
+    return vars;
+  };
+  return (
+    <div className="anim-layer troca-stage" aria-hidden>
+      <img src={art.src} alt="" className="anim-img" />
+      {TROCA.map((c) => (
+        <img key={c.name} src={partSrc(art, c.name + "-papel.jpeg")} alt="" className="troca-paper" style={partBox(c.paper)} />
+      ))}
+      {TROCA.map((c, i) => (
+        <div key={c.name} className="troca-wrap" style={move(i)}>
+          <img src={partSrc(art, c.name + ".png")} alt="" className="troca-fig" style={partBox(c.fig)} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ============================================================
+// CORAÇÕES — the sixteen hearts around the manger beat one after another, going round
+// ============================================================
+// [centre, outline] of each heart in % of the image, clockwise from the top left. Each is the
+// photo clipped to its outline and only ever grows, so it always covers the one underneath.
+const CORACOES = [
+  ["10.9% 13.9%", "7.1% 10.2%, 7.3% 8.7%, 7.8% 6.6%, 11% 3.4%, 14.2% 5%, 14.6% 8.6%, 14.3% 14.8%, 13.5% 20.1%, 13% 23.4%, 12.3% 24.4%, 11.2% 23.3%, 9.4% 21%, 8.7% 19.7%, 7.3% 14.8%, 7.1% 10.3%"],
+  ["21% 11.5%", "17% 12.7%, 17.5% 5.5%, 18.5% 3.1%, 19.8% 2.3%, 23.4% 2.7%, 24.4% 4.2%, 24.8% 5.6%, 24.8% 8.5%, 24% 12.4%, 23.4% 14.5%, 22.9% 16%, 22% 18.2%, 19.6% 20.6%, 17.7% 18.1%, 17.1% 15.6%"],
+  ["39.3% 13.4%", "35% 10%, 36.4% 3.4%, 40.2% 2.6%, 41.8% 4.5%, 43.5% 8.6%, 41.2% 18%, 40.1% 21.1%, 38.4% 23.1%, 36.8% 24.1%, 35.6% 18.6%, 35.1% 15.6%, 34.9% 13.1%"],
+  ["54.4% 8.9%", "49.3% 9.1%, 49.9% 4.6%, 50.5% 1.5%, 52.6% 0%, 59.4% 0%, 59.3% 2.3%, 58.2% 11.8%, 57.5% 15.2%, 55% 18.4%, 52.2% 18.5%, 51.1% 18.1%, 49.4% 10.2%"],
+  ["70.5% 13.4%", "63.6% 20.8%, 63.9% 13.2%, 64.8% 9.3%, 65.3% 7.8%, 68.6% 0.4%, 75.7% 0%, 77.2% 0.2%, 77.3% 1.7%, 76.8% 3.2%, 76.2% 5.1%, 72.4% 14.6%, 66.2% 27.4%, 65.3% 26.9%, 63.6% 21.1%"],
+  ["82.3% 18.6%", "74.2% 29.2%, 75% 25%, 75.8% 20.9%, 76.5% 18.2%, 81.5% 5.4%, 87.1% 3.9%, 88% 4.2%, 90.5% 15.6%, 90.5% 17%, 89.6% 19.6%, 88.4% 22%, 87.3% 24.2%, 82.2% 31.2%, 78.1% 31.8%, 77% 31.1%, 76.3% 29.6%, 75.1% 29.2%"],
+  ["87.6% 42.1%", "82.4% 51.9%, 82.7% 46.2%, 83.8% 41.8%, 84.5% 40%, 85.2% 38.5%, 86.9% 35.8%, 88% 34.1%, 89.5% 32.3%, 90.8% 31.9%, 92.8% 36.1%, 92.4% 38.6%, 91.5% 41.2%, 90.7% 43%, 89.5% 45%, 84.7% 50.3%, 82.9% 51.9%"],
+  ["88.6% 69.1%", "82.3% 67.2%, 84.1% 62.9%, 86.4% 59.7%, 87.3% 60.4%, 89% 62%, 90.3% 63.5%, 91.7% 65.7%, 93.1% 69.7%, 94.2% 73.7%, 94.5% 75%, 94.9% 77.7%, 93.9% 78.4%, 91.2% 77.9%, 88.1% 77%, 87.1% 76.5%, 85.9% 75.6%, 84.5% 73.8%, 83.8% 72.6%, 83% 70.8%, 82.4% 69.3%, 82.2% 67.8%"],
+  ["87.6% 89.1%", "84.2% 85.9%, 84.5% 83.6%, 84.9% 81%, 89.3% 80.4%, 90.3% 80.7%, 90.9% 83%, 90.9% 86.1%, 88.9% 97.4%, 86.6% 97.9%, 85.3% 95.1%, 84.3% 89.7%"],
+  ["75% 90.3%", "71.2% 92.5%, 71.5% 87.6%, 71.7% 84.9%, 72.3% 82.7%, 73% 81.2%, 74% 80.3%, 78.3% 82.2%, 78.7% 83.6%, 78.7% 85.3%, 78.6% 87.7%, 75.8% 100%, 73.2% 100%, 71.7% 96.1%, 71.3% 94%"],
+  ["59.8% 89.6%", "54.9% 100%, 55.5% 95.2%, 55.7% 93.5%, 59.1% 78.8%, 61.5% 78.8%, 64% 79.3%, 64.6% 80.7%, 64.5% 84.2%, 63.7% 86.9%, 61.1% 92.2%, 60.3% 93.4%, 58.6% 95.9%, 55.9% 99.7%, 55% 100%"],
+  ["42.7% 88.8%", "36.7% 98.8%, 38.2% 91.9%, 38.6% 89.7%, 39.1% 88.1%, 40.7% 84.7%, 42.7% 81.9%, 43.7% 80.4%, 46.1% 78.4%, 47.9% 80.1%, 48.6% 81.5%, 48.6% 83%, 48% 85.6%, 46.9% 88.1%, 44.9% 91.7%, 43.7% 93.4%, 42.9% 94.3%, 40.1% 97.3%, 37.3% 99.2%"],
+  ["29.6% 84.6%", "23.9% 94.3%, 24.6% 90%, 25.4% 86.3%, 26.4% 82.9%, 27.1% 81%, 28.3% 78.5%, 29.1% 77.5%, 30.3% 75.8%, 32.1% 74.6%, 35.2% 75.7%, 34.8% 78.6%, 33.9% 81.3%, 33.5% 82.5%, 32.3% 84.8%, 30.2% 88.2%, 28% 90.9%, 25.1% 94%, 24.2% 94.5%"],
+  ["16.8% 74.9%", "12.2% 84.5%, 12.4% 78.5%, 13.5% 70.5%, 14.1% 67.3%, 14.5% 65.4%, 15.1% 63%, 20.7% 64.5%, 21.4% 67.4%, 21.4% 69.2%, 21.2% 70.7%, 20.9% 72.6%, 20.4% 75%, 19.7% 77.2%, 18.5% 79.8%, 15.9% 84.8%, 13.7% 87%, 12.5% 86.8%, 12.2% 85.2%"],
+  ["4.8% 62.3%", "0% 60.3%, 0.2% 58.7%, 3.9% 53.4%, 5.3% 54.2%, 6.5% 56%, 7.5% 57.9%, 8.1% 60.2%, 9.1% 65.3%, 9.5% 68.5%, 9.2% 69.9%, 7.6% 71.1%, 0.9% 64.6%, 0.3% 62.7%"],
+  ["7% 35%", "3.1% 29.8%, 3.5% 28%, 4.6% 27.1%, 9.3% 25.5%, 10.3% 27.8%, 11% 34.3%, 10.9% 40%, 10.7% 43.8%, 9.3% 44.3%, 7.9% 44.1%, 6% 39.9%"]
+];
+
+function CoracoesAnimation({ art }) {
+  return (
+    <div className="anim-layer coracoes-stage" aria-hidden>
+      <img src={art.src} alt="" className="anim-img" />
+      {CORACOES.map(([centre, outline], i) => (
+        <div key={i} className="coracoes-heart" style={{
+          clipPath: `polygon(${outline})`, backgroundImage: `url("${art.src}")`,
+          transformOrigin: centre, animationDelay: i * 0.5 + "s"
+        }} />
+      ))}
+    </div>
+  );
+}
+
+// ============================================================
+// SPINJITZU — one ninja at a time spins round inside rings of their own colour
+// ============================================================
+// Each ninja is cut from the photo, over a patch of clean paper. `ring` is the index of
+// the ninja's own colour in the palette.
+const SPINJITZU = [
+  { name: "preto", ring: 4, paper: { l: 2.46, t: 47.06, w: 18.2, h: 44.21 }, fig: { l: 2.87, t: 47.78, w: 17.38, h: 42.78 } },
+  { name: "branco", ring: 5, paper: { l: 20.9, t: 58.65, w: 19.51, h: 36.62 }, fig: { l: 21.31, t: 59.37, w: 18.69, h: 35.19 } },
+  { name: "verde", ring: 1, paper: { l: 34.67, t: 47.5, w: 25, h: 52.5 }, fig: { l: 35.08, t: 48.21, w: 24.18, h: 51.79 } },
+  { name: "azul", ring: 3, paper: { l: 60.33, t: 45.21, w: 18.44, h: 52.22 }, fig: { l: 60.74, t: 45.93, w: 17.62, h: 50.78 } },
+  { name: "vermelho", ring: 2, paper: { l: 79.92, t: 47.78, w: 20.08, h: 44.21 }, fig: { l: 80.33, t: 48.5, w: 19.67, h: 42.78 } }
+];
+
+function SpinjitzuAnimation({ art }) {
+  return (
+    <div className="anim-layer spinjitzu-stage" aria-hidden>
+      <img src={art.src} alt="" className="anim-img" />
+      {SPINJITZU.map((n) => (
+        <img key={n.name} src={partSrc(art, n.name + "-papel.jpeg")} alt="" className="spinjitzu-paper" style={partBox(n.paper)} />
+      ))}
+      {SPINJITZU.map((n, i) => {
+        const delay = i * 2 + "s";
+        return (
+          <div key={n.name} className="spinjitzu-ninja" style={partBox(n.fig)}>
+            <img src={partSrc(art, n.name + ".png")} alt="" className="spinjitzu-fig" style={{ animationDelay: delay }} />
+            {[30, 55, 80].map((top) => (
+              <div key={top} className="spinjitzu-ring" style={{ top: top + "%" }}>
+                <div style={{ borderTopColor: art.palette[n.ring], borderBottomColor: art.palette[n.ring], animationDelay: delay }} />
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ============================================================
 // Export to window
 // ============================================================
 window.ANIMS = {
@@ -1238,7 +1446,13 @@ window.ANIMS = {
   piscadela: PiscadelaAnimation,
   pendulo: PenduloAnimation,
   luar: LuarAnimation,
-  pintinhas: PintinhasAnimation
+  pintinhas: PintinhasAnimation,
+  brincar: BrincarAnimation,
+  piruetas: PiruetasAnimation,
+  chapeus: ChapeusAnimation,
+  troca: TrocaAnimation,
+  coracoes: CoracoesAnimation,
+  spinjitzu: SpinjitzuAnimation
 };
 
 Object.assign(window, {
@@ -1248,5 +1462,6 @@ Object.assign(window, {
   PortalAnimation, TeiaAnimation, PalitosAnimation, RelogioAnimation,
   RasgaColaAnimation, MeioDeMimAnimation, MaeMargaridaAnimation, AgenteSecretoAnimation, OutonoAnimation,
   FlorestaAnimation, CrescerAnimation, EnfeitesAnimation, PassaroAnimation, RiscoAnimation,
-  PiscadelaAnimation, PenduloAnimation, LuarAnimation, PintinhasAnimation
+  PiscadelaAnimation, PenduloAnimation, LuarAnimation, PintinhasAnimation,
+  BrincarAnimation, PiruetasAnimation, ChapeusAnimation, TrocaAnimation, CoracoesAnimation, SpinjitzuAnimation
 });

@@ -604,6 +604,124 @@ window.ART = [
           { x: 41, y: 64, label: "À beira-mar", detail: "Uma abóbora a ver o mar" }
         ] }
     ]
+  },
+  {
+    id: "manuelpopart",
+    title: "Manuel Pop-Art",
+    artist: "Manuel",
+    age: 8,
+    year: 2026,
+    signature: "Manuel",
+    src: "assets/art/manuelpopart/photo.jpeg",
+    w: 1600, h: 1128,
+    bg: "#82c945",
+    palette: ["#82c945", "#ebd802", "#01adef", "#f97dc5", "#624120", "#215466"],
+    medium: "Fotografias pintadas sobre papel de cor",
+    anim: "troca",
+    dots: [
+      { x: 13.8, y: 11, label: "As espadas", detail: "Pintadas atrás do ninja" },
+      { x: 95, y: 25, label: "Cor-de-rosa", detail: "Um fundo para cada um" },
+      { x: 9, y: 66, label: "O amarelo", detail: "O papel ficou aos altos" }
+    ]
+  },
+  {
+    id: "maninhos",
+    title: "Maninhos",
+    artist: "Manuel",
+    age: 8,
+    year: 2026,
+    signature: "Manuel",
+    src: "assets/art/maninhos/photo.jpeg",
+    w: 1600, h: 1357,
+    bg: "#665d4c",
+    palette: ["#665d4c", "#c6b660", "#728c59", "#b37566"],
+    medium: "Lápis de cor em papel quadriculado",
+    anim: "chapeus",
+    dots: [
+      { x: 13.5, y: 9, label: "Os nomes", detail: "Muni, Miguel e Manuel" },
+      { x: 36, y: 48, label: "A garrafa", detail: "A encher o copo" },
+      { x: 91, y: 52, label: "A cadeira", detail: "Também está a sorrir" },
+      { x: 53, y: 93, label: "Os sapatos", detail: "Com biquinhos por baixo" }
+    ]
+  },
+  {
+    id: "geometria",
+    title: "Geometria",
+    artist: "Manuel",
+    age: 8,
+    year: 2026,
+    signature: "Manuel",
+    src: "assets/art/geometria/photo.jpeg",
+    w: 778, h: 1111,
+    bg: "#199f5b",
+    palette: ["#199f5b", "#6fdfed", "#0628b8", "#f55637"],
+    medium: "Lápis de cera",
+    anim: "piruetas",
+    dots: [
+      { x: 14, y: 12, label: "As riscas", detail: "Umas ao lado das outras" },
+      { x: 78, y: 40, label: "Azul claro", detail: "Riscado de um lado ao outro" },
+      { x: 84, y: 12, label: "Bloco azul", detail: "Pintado com muita força" },
+      { x: 35, y: 65, label: "Ziguezague", detail: "Cheio de bicos" }
+    ]
+  },
+  {
+    id: "aminhafamilia",
+    title: "A Minha Família",
+    artist: "Manuel",
+    age: 8,
+    year: 2026,
+    signature: "Manuel",
+    src: "assets/art/aminhafamilia/photo.jpeg",
+    w: 1199, h: 1268,
+    bg: "#6278a7",
+    palette: ["#6278a7", "#64a757", "#9196aa", "#548a69", "#70675f"],
+    medium: "Marcador, papel pintado e uma mola",
+    anim: "brincar",
+    dots: [
+      { x: 18.5, y: 28.5, label: "O título", detail: "Escrito letra a letra" },
+      { x: 51, y: 28.5, label: "A mola", detail: "Segura o coração na parede" },
+      { x: 12, y: 73, label: "A assinatura", detail: "MANUEL em letras grandes" },
+      { x: 50, y: 85, label: "A frase", detail: "Gosta de brincar com todos" }
+    ]
+  },
+  {
+    id: "ninjago",
+    title: "Ninjago",
+    artist: "Manuel",
+    age: 8,
+    year: 2026,
+    signature: "Manuel",
+    src: "assets/art/ninjago/photo.jpeg",
+    w: 1220, h: 699,
+    bg: "#aea498",
+    palette: ["#aea498", "#6a875b", "#be0f14", "#99aaa6", "#8b8781", "#5b2c20"],
+    medium: "Lápis e lápis de cor",
+    anim: "spinjitzu",
+    dots: [
+      { x: 49, y: 23.9, label: "O título", detail: "Letras cheias de bicos" },
+      { x: 11, y: 35.3, label: "Linha azul", detail: "Atravessa a folha toda" },
+      { x: 64.5, y: 36.4, label: "A espada", detail: "Sobe até lá acima" }
+    ]
+  },
+  {
+    id: "natal23",
+    title: "Natal '23",
+    artist: "Manuel",
+    age: 5,
+    year: 2023,
+    signature: "Manuel",
+    src: "assets/art/natal23/photo.jpeg",
+    w: 1577, h: 1082,
+    bg: "#934f56",
+    palette: ["#934f56", "#83343a", "#416a5c", "#322c5c", "#cac1bc"],
+    medium: "Lápis e canetas de cor",
+    anim: "coracoes",
+    dots: [
+      { x: 20, y: 39, label: "São José", detail: "Todo vestido de verde" },
+      { x: 54, y: 37, label: "O Menino", detail: "Deitado nas palhinhas" },
+      { x: 73, y: 46, label: "Maria", detail: "Com o manto azul" },
+      { x: 39, y: 67, label: "As palhinhas", detail: "Espetadas para todos os lados" }
+    ]
   }
 ];
 
@@ -615,5 +733,6 @@ window.HALLWAY_ORDER = [
   "rasgacola", "meiodemim", "maemargarida", "agentesecreto",
   "sernormal", "outono", "floresta", "outonomuna", "passaro",
   "autoretratomuna", "autoretratoverde", "enfeitesnatal",
-  "aboboras"
+  "aboboras", "manuelpopart", "maninhos", "geometria", "aminhafamilia",
+  "ninjago", "natal23"
 ];

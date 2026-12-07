@@ -82,7 +82,63 @@ const SPOTS = {
     { l: 16.9, t: 60, w: 21.6, h: 5 }, { l: 19.3, t: 65, w: 13.7, h: 3.6 }
   ],
   // luar: the glowing ring round the moon (LUAR); the moon itself stays clear
-  luna: [{ l: 69, t: 0, w: 31, h: 14 }, { l: 0, t: 11.5, w: 100, h: 8 }, { l: 0, t: 0, w: 9, h: 14 }]
+  luna: [{ l: 69, t: 0, w: 31, h: 14 }, { l: 0, t: 11.5, w: 100, h: 8 }, { l: 0, t: 0, w: 9, h: 14 }],
+  // brincar: the five figures, with room for the hop
+  aminhafamilia: [
+    { l: 15.3, t: 35.1, w: 21.3, h: 32.5 },
+    { l: 26.7, t: 32.8, w: 29.7, h: 33 },
+    { l: 37.8, t: 33, w: 22.7, h: 32.2 },
+    { l: 50, t: 32.9, w: 24.3, h: 29.7 },
+    { l: 70.1, t: 20.9, w: 19.3, h: 48.3 }
+  ],
+  // piruetas: the circle each shape sweeps while it spins, scaled up
+  geometria: [
+    { l: 70.8, t: 61.6, w: 20.8, h: 14.6 },
+    { l: 44.5, t: 48.5, w: 18.3, h: 12.8 },
+    { l: 8.2, t: 79.2, w: 33.2, h: 23.2 },
+    { l: 58.1, t: 58.4, w: 18.5, h: 13 },
+    { l: 50.4, t: 79.6, w: 32.9, h: 23 }
+  ],
+  // chapeus: the three hats, with room to lift and tip
+  maninhos: [
+    { l: 11.5, t: 15.2, w: 21.4, h: 26 },
+    { l: 41.1, t: 12.8, w: 28.8, h: 26.7 },
+    { l: 68.4, t: 18.7, w: 13.5, h: 16.9 }
+  ],
+  // troca: the four places the cut-outs visit
+  manuelpopart: [
+    { l: 19.7, t: 5.1, w: 24.9, h: 43.1 },
+    { l: 63.9, t: 7.2, w: 23.1, h: 39.6 },
+    { l: 17.8, t: 51.4, w: 26.4, h: 45.2 },
+    { l: 66.3, t: 51.2, w: 23.8, h: 41.8 }
+  ],
+  // spinjitzu: each ninja with its rings and hop
+  ninjago: [
+    { l: 2, t: 44.7, w: 19.2, h: 45.8 },
+    { l: 20.4, t: 56.3, w: 20.5, h: 38.2 },
+    { l: 33.9, t: 45.2, w: 26.6, h: 55 },
+    { l: 59.8, t: 42.9, w: 19.4, h: 53.9 },
+    { l: 79.3, t: 45.4, w: 21.7, h: 45.8 }
+  ],
+  // coracoes: the sixteen hearts at their biggest
+  natal23: [
+    { l: 6.3, t: 1.3, w: 9, h: 25.2 },
+    { l: 16.2, t: 0.5, w: 9.4, h: 22 },
+    { l: 34, t: 0.5, w: 10.3, h: 25.8 },
+    { l: 48.3, t: -1.9, w: 12.1, h: 22.2 },
+    { l: 62.2, t: -2.7, w: 16.4, h: 32.9 },
+    { l: 72.6, t: 0.9, w: 19.6, h: 35.4 },
+    { l: 81.4, t: 29.9, w: 12.5, h: 24 },
+    { l: 80.9, t: 57.8, w: 15.2, h: 22.4 },
+    { l: 83.5, t: 78.7, w: 8, h: 21 },
+    { l: 70.5, t: 78.3, w: 9, h: 23.6 },
+    { l: 53.9, t: 76.7, w: 11.6, h: 25.4 },
+    { l: 35.5, t: 76.3, w: 14.3, h: 25 },
+    { l: 22.8, t: 72.6, w: 13.6, h: 23.9 },
+    { l: 11.3, t: 60.6, w: 11, h: 28.8 },
+    { l: -1, t: 51.6, w: 11.4, h: 21.2 },
+    { l: 2.3, t: 23.6, w: 9.5, h: 22.6 }
+  ]
 };
 
 let bad = 0;

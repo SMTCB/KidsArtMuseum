@@ -634,7 +634,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Ouro entalhado — old museum gilt: carved rope texture, bevel lines, beaded lip, linen slip */
 .gw-piece-miro .gw-frame,
 .gw-piece-maemargarida .gw-frame,
-.gw-piece-passaro .gw-frame {
+.gw-piece-passaro .gw-frame,
+.gw-piece-natal23 .gw-frame {
   padding: 10%;
   background:
     repeating-linear-gradient(45deg, rgba(255,236,180,0.22) 0 2px, rgba(70,45,10,0.22) 2px 4px),
@@ -649,7 +650,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .gw-piece-miro .gw-mat,
 .gw-piece-maemargarida .gw-mat,
-.gw-piece-passaro .gw-mat {
+.gw-piece-passaro .gw-mat,
+.gw-piece-natal23 .gw-mat {
   padding: 4%;
   background: #efe6d2;
   box-shadow: 0 0 0 2px #5a3c12, 0 0 0 4px #e9cf86, inset 0 0 0 1px rgba(60,40,15,0.2);
@@ -659,7 +661,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Carvalho claro — light oak, fine grain */
 .gw-piece-rasgacola .gw-frame,
-.gw-piece-outonomuna .gw-frame {
+.gw-piece-outonomuna .gw-frame,
+.gw-piece-maninhos .gw-frame {
   padding: 5%;
   background:
     repeating-linear-gradient(90deg, rgba(120,80,40,0.12) 0 1px, transparent 1px 5px),
@@ -672,21 +675,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     inset 0 1px 0 rgba(255,240,210,0.5);
 }
 .gw-piece-rasgacola .gw-mat,
-.gw-piece-outonomuna .gw-mat { box-shadow: 0 0 0 1px rgba(60,40,20,0.4); }
+.gw-piece-outonomuna .gw-mat,
+.gw-piece-maninhos .gw-mat { box-shadow: 0 0 0 1px rgba(60,40,20,0.4); }
 
 /* Moderno — thin black edge, wide white passe-partout; the work is shown whole, not cropped */
 .gw-piece-meiodemim .gw-frame,
 .gw-piece-floresta .gw-frame,
 .gw-piece-autoretratomuna .gw-frame,
-.gw-piece-aboboras .gw-frame { padding: 1.6%; background: #161616; }
+.gw-piece-aboboras .gw-frame,
+.gw-piece-geometria .gw-frame { padding: 1.6%; background: #161616; }
 .gw-piece-meiodemim .gw-mat,
 .gw-piece-floresta .gw-mat,
 .gw-piece-autoretratomuna .gw-mat,
-.gw-piece-aboboras .gw-mat { padding: 8%; background: #fbfaf7; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+.gw-piece-aboboras .gw-mat,
+.gw-piece-geometria .gw-mat { padding: 8%; background: #fbfaf7; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
 .gw-piece-meiodemim .gw-img,
 .gw-piece-floresta .gw-img,
 .gw-piece-autoretratomuna .gw-img,
-.gw-piece-aboboras .gw-img { object-fit: contain; filter: drop-shadow(0 0 0.5px rgba(0,0,0,0.35)); }
+.gw-piece-aboboras .gw-img,
+.gw-piece-geometria .gw-img { object-fit: contain; filter: drop-shadow(0 0 0.5px rgba(0,0,0,0.35)); }
 
 /* Sem moldura — the work alone, floating off the wall */
 .gw-piece-agentesecreto .gw-frame {
@@ -697,7 +704,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Laca — glossy coloured lacquer */
 .gw-piece-sernormal .gw-frame,
-.gw-piece-enfeitesnatal .gw-frame {
+.gw-piece-enfeitesnatal .gw-frame,
+.gw-piece-manuelpopart .gw-frame,
+.gw-piece-ninjago .gw-frame {
   padding: 4%;
   background:
     linear-gradient(160deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0) 38%),
@@ -709,11 +718,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     inset 0 2px 0 rgba(255,255,255,0.25);
 }
 .gw-piece-sernormal .gw-mat,
-.gw-piece-enfeitesnatal .gw-mat { box-shadow: 0 0 0 1px rgba(0,0,0,0.3); }
+.gw-piece-enfeitesnatal .gw-mat,
+.gw-piece-manuelpopart .gw-mat,
+.gw-piece-ninjago .gw-mat { box-shadow: 0 0 0 1px rgba(0,0,0,0.3); }
 
 /* Nogueira com filete dourado — dark walnut with a gilt inner lip */
 .gw-piece-outono .gw-frame,
-.gw-piece-autoretratoverde .gw-frame {
+.gw-piece-autoretratoverde .gw-frame,
+.gw-piece-aminhafamilia .gw-frame {
   padding: 8%;
   background: linear-gradient(135deg, #3e2716 0%, #22140a 55%, #3a2414 100%);
   box-shadow:
@@ -723,7 +735,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     inset 0 0 12px rgba(0,0,0,0.5);
 }
 .gw-piece-outono .gw-mat,
-.gw-piece-autoretratoverde .gw-mat { box-shadow: 0 0 0 2px #c9a24e, 0 0 0 3px #6a4a18; }
+.gw-piece-autoretratoverde .gw-mat,
+.gw-piece-aminhafamilia .gw-mat { box-shadow: 0 0 0 2px #c9a24e, 0 0 0 3px #6a4a18; }
 
 /* Soft hung-on-wall shadow under each frame */
 .gw-frame::after {
@@ -848,7 +861,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .gw-piece-meiodemim .zm-frame,
 .gw-piece-floresta .zm-frame,
 .gw-piece-autoretratomuna .zm-frame,
-.gw-piece-aboboras .zm-frame { box-shadow: 0 0 0 1px rgba(0,0,0,0.3); }
+.gw-piece-aboboras .zm-frame,
+.gw-piece-geometria .zm-frame { box-shadow: 0 0 0 1px rgba(0,0,0,0.3); }
 
 /* Angles of a 3D piece (ADR-0019): a row of chips under the frame */
 .zm-views { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -2923,3 +2937,130 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .pintinhas-dot { animation: pintinhasCalmo 8s ease-in-out infinite; animation-delay: 0s !important; }
 }
 @keyframes pintinhasCalmo { 0%, 100% { opacity: 0; } 40%, 60% { opacity: 0.92; } }
+
+/* === brincar animation === */
+.brincar-folha, .brincar-fig { position: absolute; display: block; pointer-events: none; }
+.brincar-fig {
+  transform-origin: 50% 100%;
+  will-change: transform;
+  animation: brincarSalto 7.5s ease-in-out infinite;
+}
+@keyframes brincarSalto {
+  0% { transform: translateY(0) rotate(0deg); }
+  10% { transform: translateY(-10%) rotate(var(--tilt)); }
+  20%, 100% { transform: translateY(0) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brincar-fig { transform: none; animation: brincarBreathe 6s ease-in-out infinite; }
+}
+@keyframes brincarBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
+
+/* === piruetas animation === */
+.piruetas-hole, .piruetas-shape { position: absolute; inset: 0; pointer-events: none; }
+.piruetas-hole { opacity: 0; animation: piruetasHole 15s linear infinite; }
+.piruetas-shape {
+  background-size: 100% 100%;
+  will-change: transform;
+  animation: piruetasSpin 15s ease-in-out infinite;
+}
+@keyframes piruetasSpin {
+  0% { transform: scale(1) rotate(0deg); }
+  4% { transform: scale(1.14) rotate(0deg); }
+  16% { transform: scale(1.14) rotate(360deg); }
+  20%, 100% { transform: scale(1) rotate(360deg); }
+}
+@keyframes piruetasHole {
+  0% { opacity: 0; }
+  3%, 17% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piruetas-hole { display: none; }
+  .piruetas-shape { transform: none; animation: piruetasBreathe 6s ease-in-out infinite; }
+}
+@keyframes piruetasBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+
+/* === chapeus animation === */
+.chapeus-paper, .chapeus-hat { position: absolute; display: block; pointer-events: none; }
+.chapeus-hat { will-change: transform; animation: chapeusAceno 7.5s ease-in-out infinite; }
+@keyframes chapeusAceno {
+  0% { transform: translateY(0) rotate(0deg); }
+  8%, 20% { transform: translateY(-10%) rotate(var(--tilt)); }
+  30%, 100% { transform: translateY(0) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapeus-hat { transform: none; animation: chapeusBreathe 6s ease-in-out infinite; }
+}
+@keyframes chapeusBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
+
+/* === troca animation === */
+.troca-paper, .troca-fig { position: absolute; display: block; pointer-events: none; }
+.troca-wrap {
+  position: absolute; inset: 0; pointer-events: none;
+  will-change: transform;
+  animation: trocaLugares 14s ease-in-out infinite;
+}
+@keyframes trocaLugares {
+  0%, 14% { transform: translate(0, 0); }
+  25%, 39% { transform: translate(var(--x1), var(--y1)); }
+  50%, 64% { transform: translate(var(--x2), var(--y2)); }
+  75%, 89% { transform: translate(var(--x3), var(--y3)); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .troca-wrap { transform: none; animation: trocaBreathe 6s ease-in-out infinite; }
+}
+@keyframes trocaBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
+
+/* === coracoes animation === */
+.coracoes-heart {
+  position: absolute; inset: 0; pointer-events: none;
+  background-size: 100% 100%;
+  will-change: transform;
+  animation: coracoesBate 8s ease-in-out infinite;
+}
+@keyframes coracoesBate {
+  0% { transform: scale(1); }
+  6% { transform: scale(1.2); }
+  10% { transform: scale(1.05); }
+  14% { transform: scale(1.18); }
+  20%, 100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coracoes-heart { transform: none; animation: coracoesBreathe 6s ease-in-out infinite; }
+}
+@keyframes coracoesBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+
+/* === spinjitzu animation === */
+.spinjitzu-paper, .spinjitzu-ninja { position: absolute; display: block; pointer-events: none; }
+.spinjitzu-fig {
+  display: block; width: 100%; height: 100%;
+  will-change: transform;
+  animation: spinjitzuGira 10s ease-in-out infinite;
+}
+.spinjitzu-ring {
+  position: absolute; left: -5%; width: 110%; aspect-ratio: 1;
+  transform: translateY(-50%) scaleY(0.3);
+}
+.spinjitzu-ring > div {
+  width: 100%; height: 100%; box-sizing: border-box;
+  border: 4px solid transparent; border-radius: 50%;
+  opacity: 0;
+  animation: spinjitzuAnel 10s linear infinite;
+}
+@keyframes spinjitzuGira {
+  0% { transform: perspective(600px) translateY(0) rotateY(0deg); }
+  8% { transform: perspective(600px) translateY(-6%) rotateY(180deg); }
+  16%, 100% { transform: perspective(600px) translateY(0) rotateY(360deg); }
+}
+@keyframes spinjitzuAnel {
+  0% { opacity: 0; transform: rotate(0deg); }
+  3%, 14% { opacity: 1; }
+  18% { opacity: 0; transform: rotate(720deg); }
+  100% { opacity: 0; transform: rotate(720deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinjitzu-ring { display: none; }
+  .spinjitzu-fig { transform: none; animation: spinjitzuBreathe 6s ease-in-out infinite; }
+}
+@keyframes spinjitzuBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
