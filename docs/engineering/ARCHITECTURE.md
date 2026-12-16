@@ -91,6 +91,32 @@ rewrite. Relevant to ADR-0006.
 
 ## 5. Intake pipeline
 
+There are two routes. By hand (or with the `FMBART_Museu` skill), the tray is filled and Claude
+Code processes the entry (diagram below). Or the owner runs a local program (`Nova obra.cmd` /
+`npm run intake`, `scripts/intake-server.js`, 127.0.0.1 only) that does the whole thing:
+
+1. Takes the photo (JPEG, PNG, WebP, or HEIC via `heic-decode`) and the audio (converted to mono
+   64 kbps MP3 with `ffmpeg`).
+2. Crops and straightens (`scripts/straighten.js`, the same code in the browser preview and on the
+   server). After a crop or a HEIC upload, `album/originais/` gets a full-size JPEG for the printed
+   album and the untouched file goes to `album/originais/intactas/`.
+3. Asks for a proposal (`scripts/intake-draft.js`): runs the installed Claude Code (`claude -p`) on
+   a temporary folder holding only a small copy of the photo, with the form text in the prompt. The
+   photo goes to Claude under the owner's own sign-in (internal tooling, ADR-0012). It returns
+   title, signature, palette, frame, dots and one of the seven animations that work on any drawing.
+4. Shows the piece inside the real museum page for approval. The preview and the publish step apply
+   the same changes to `art-data.js`, `audio-data.js` and `gallery.css` (`scripts/intake-publish.js`).
+5. On approval, files the photo, audio and thumbnails, archives the form, commits only that piece's
+   files and pushes. It does not push when the branch is not `main`, those three data files already
+   have uncommitted changes, or there are unpushed commits. Rejected entries move to
+   `intake/rejeitadas/` (out of git).
+
+The form also suggests a crop (`scripts/detect-crop.js`: local image arithmetic, no model, no
+network). It learns the surface around the edge of the photo and looks for one thing standing out
+from it: a sheet with four corners (straightened) or an object (boxed, with a margin). It stays
+silent on a drawing that fills the photo and on anything it is unsure of. The suggestion is only a
+starting position for the handles; the owner can change it or use the whole photo.
+
 ```
 intake/<name>.jpeg + intake/<name>.md
   → scripts/optimize.js   (sharp: EXIF auto-rotate, resize ≤3000px, MozJPEG q=78)

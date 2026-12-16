@@ -51,3 +51,7 @@ album/originais/
 # Gift albums hold family dedications and the repo is public: only the example is tracked
 album/presentes/*
 !album/presentes/exemplo.md
+
+# New-artwork program: proposals in progress and rejected entries
+intake/*.obra.json
+intake/rejeitadas/

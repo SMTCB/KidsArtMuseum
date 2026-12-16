@@ -62,7 +62,7 @@ Every `git push` to `main` triggers a new deploy. PRs get a preview URL automati
 ├── experimentation-room.jsx← the effects room UI
 ├── vercel.json             ← clean URLs + cache headers
 ├── intake/                 ← the tray: drop a photo + form here (see intake/README.md)
-├── scripts/                ← optimize.js (photos) · thumbs.js (wall thumbnails) · build.js (production build) · intake-server.js (new-piece form) · docs-lint.js (documentation) · check-dots.js (no dot on an animated spot) · palette.js (proposes bg + palette from the photo) · album.js + album-folha.js (printed album, contact sheet)
+├── scripts/                ← optimize.js (photos) · thumbs.js (wall thumbnails) · build.js (production build) · intake-server.js (new-piece program) · intake-draft.js (its proposal from Claude) · intake-publish.js (its preview and publishing) · straighten.js (crop and straighten, shared by the form and its server) · detect-crop.js (suggests a crop in the form) · docs-lint.js (documentation) · check-dots.js (no dot on an animated spot) · palette.js (proposes bg + palette from the photo) · album.js + album-folha.js (printed album, contact sheet)
 ├── docs/                   ← plan, product, design, engineering, decisions — start at docs/README.md
 └── assets/
     └── art/<id>/           ← one folder per artwork: photo.jpeg, thumb-480/960.jpeg, audio.mp3, parts/ (ADR-0016)
@@ -89,10 +89,14 @@ short questions. You save the photo, and the audio if there is one, in the entry
 `intake/nova/` (out of git) with any name; Claude names the files, fills the form, processes
 the entry and empties the tray.
 
-**Shortcut (UPL-11):** double-click `Nova obra.cmd` (or `npm run intake`). A local form
-(`scripts/intake-server.js`, 127.0.0.1 only) takes the photo and the fields, optimizes the photo,
-and writes `intake/<name>.jpeg` + `.md` (+ `.mp3`) for you. Then say "Processa a entrada <name>".
-Steps A and B below are the manual route.
+**Without Claude Code open (UPL-11):** double-click `Nova obra.cmd` in the project folder (or
+`npm run intake`). A local page takes the photo (JPEG, PNG, WebP or iPhone HEIC) and the audio,
+dragged or chosen; proposes a crop; asks Claude for the title, palette, animation, frame and
+discovery dots; then shows the finished piece in the museum for you to approve or reject.
+Approving files it, commits it and pushes it. The proposal uses the Claude Code sign-in on this
+computer and sends Claude the photo (if the sign-in expired, run `claude auth login`). How it
+works: [`docs/engineering/ARCHITECTURE.md`](./docs/engineering/ARCHITECTURE.md) §5.
+Steps A to D below are the manual route.
 
 ### A. Drop the photo in `intake/`
 
@@ -148,7 +152,8 @@ The short version: each entry in `art-data.js` is a complete artwork "card" — 
 | Tweak an animation | `art-animations.jsx` → the function named in the artwork's `anim` field |
 | Make a printed album | `npm run album -- Miguel` writes `album/out/<slug>/miolo.pdf`, `capa.pdf` (front) and `capa-aberta.pdf` (back, spine and front on one sheet; pass the printer's spine with `--lombada <mm>`). It prints from the original photo in `album/originais/<id>.*` when there is one (intake keeps it there since POD-04), otherwise from the site photo. POD-01, POD-04, ADR-0018 |
 | Make any album, guided | `/FMBART_Museu` in Claude Code. It asks the questions, shows a numbered contact sheet to choose works from (`npm run folha`), makes `livro.html` first (`--so livro`, seconds) and the PDFs only after a yes (`--so pdf`). `--originais` lists which works have an original photo. POD-05 |
-| Make a gift album | Copy `album/presentes/exemplo.md` to `album/presentes/<nome>.md`, choose the works (`npm run album -- --lista`) and write the texts. Then run `npm run album -- <nome>`. Gift files stay local and are not in git. POD-02 |
+| Make a gift album | Copy `album/presentes/exemplo.md` to `album/presentes/<nome>.md`, choose the works (`npm run album -- --lista`) and write the texts. Then run `npm run album -- <nome>`. Without a `## Dedicatória` section the first page leaves room to write one by hand (Para …, De <artists>). `capa-clara: sim` gives a light cover instead of the dark cloth. Gift files stay local and are not in git. POD-02 |
+| Print where PDF is not accepted | `python scripts/album-imagens.py <álbum>` (Python with PyMuPDF and Pillow) writes one JPEG per page, cover to back cover, in `album/out/<slug>/hofmann/`, numbered in order, to drag into an online editor such as Hofmann's. The default size is 21x28 cm with 3 mm bleed; pass another as a second argument (`24x32`). `npm run album -- <álbum> --formato 21x28` makes only the PDFs at that size |
 | Send an album to leaf through | Every album run also writes `album/out/<slug>/livro.html`, the same book with turning pages. It is one file that opens in any browser, so you can send it as it is. POD-03 |
 | Send an album for iPhone or iPad | The same run writes `album/out/<slug>/livro.epub` (`scripts/album-epub.js`), a fixed-layout EPUB. Open it with Partilhar → Livros: real page turns, works offline, the QR codes are links. POD-06 |
 

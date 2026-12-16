@@ -9,13 +9,31 @@ No Claude Code, escreve **`/FMBART_Museu`**. Pergunta se queres acrescentar uma 
 **bandeja `intake/nova/`**, com o nome que tiverem. O Claude dá-lhes nome, arruma cada ficheiro
 no seu lugar e deixa a bandeja vazia. Nada do que está na bandeja vai para o git.
 
-## O caminho curto: o formulário
+## O caminho curto: o programa "Nova obra"
 
-Faz duplo clique em **`Nova obra.cmd`** (ou corre `npm run intake`). Abre um formulário no
-browser: escolhes a foto, preenches os campos em português e carregas em **Guardar**. O
-formulário dá o nome aos ficheiros, otimiza a foto e escreve a ficha na bandeja, e no fim mostra
-a frase a dizer ao Claude Code (**Processa a entrada `...`**). Só corre no teu computador e não
-publica nada. Os passos 1 a 3 abaixo são o caminho manual, para quando preferires.
+Faz duplo clique em **`Nova obra.cmd`**, na pasta do projeto (ou corre `npm run intake`). Abre
+uma página no browser, com quatro passos:
+
+1. **Ficheiros**: arrasta ou escolhe a foto (também HEIC do iPhone) e, se houver, o áudio.
+2. **Recorte**: arrasta os pontos dos lados para cortar, ou um canto para endireitar. Quando o caso
+   é claro (uma folha ou um objeto sobre o chão ou a parede), o recorte já vem sugerido: confirma-o
+   ou carrega em **Usar a foto inteira**.
+3. **Sobre a obra**: quem fez, quando, e a história dela. Carrega em **Preparar a obra**.
+4. **Ver e aprovar**: a obra aparece como vai ficar no museu, com a moldura, a animação, os pontos
+   e o áudio. Podes mudar o que quiseres em **Ajustar** ou pedir nova proposta. Depois
+   **Aprovar e publicar no museu** ou **Rejeitar**.
+
+Para propor o título, as cores, a animação, a moldura e os pontos, o programa **envia a foto ao
+Claude**, com a sessão do Claude Code deste computador. Se a sessão tiver expirado, corre
+`claude auth login` num terminal e carrega em **Tentar outra vez**.
+
+**Aprovar publica**: a obra entra no museu e é enviada para o site público. Sem a caixa **Enviar já
+para o site**, fica só neste computador. **Rejeitar** não apaga nada: os ficheiros vão para
+`intake/rejeitadas/`. As animações do programa são as que servem qualquer desenho; para uma feita à
+medida, pede ao Claude Code.
+
+Se cortares a foto, o álbum impresso usa também a versão cortada, e o ficheiro intocado fica em
+`album/originais/intactas/`. Os passos abaixo são o caminho manual, para quando preferires.
 
 ---
 
@@ -32,7 +50,7 @@ Guarda o ficheiro nesta pasta (`intake/`). Se tens uma descrição em áudio, gu
 o Claude Code trata da otimização automaticamente quando processar a entrada. A foto original,
 sem mexer, fica guardada em `album/originais/` (fora do git) para o álbum impresso.
 
-> **iPhone (HEIC)?** Exporta como JPEG antes de copiar:
+> **iPhone (HEIC)?** O formulário aceita HEIC. Neste caminho manual, exporta como JPEG antes de copiar:
 > nas Fotos do iPhone escolhe "Partilhar → ficheiro" e seleciona JPEG.
 > Ou usa [heictojpg.com](https://heictojpg.com).
 

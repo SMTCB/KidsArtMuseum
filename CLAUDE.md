@@ -16,6 +16,9 @@ This is a static digital museum of kids' art. Deploys to Vercel from `main`.
 > photo from the tray `intake/nova/` and the answers, writes the form, and then runs the steps below.
 > The same skill makes albums.
 
+The owner may also do all of this without Claude Code, in the local program `Nova obra.cmd`
+(ARCHITECTURE §5). The steps below are for entries left in the tray.
+
 The user drops a photo and a filled-in form into `intake/`. They then say something like:
 
 > "Processa a entrada `miguel-gato-cubista`"
@@ -53,6 +56,8 @@ The user drops a photo and a filled-in form into `intake/`. They then say someth
    - File the photo: `intake/<filename>` → `assets/art/<id>/photo.jpeg` (ADR-0016)
    - Rename the untouched original that intake kept: `album/originais/<name>.<ext>` → `album/originais/<id>.<ext>`
      (gitignored, never committed; the printed album prints from it, POD-04)
+     If the form cropped the photo or converted it from HEIC, that file is the full-size JPEG the
+     album needs; rename `album/originais/intactas/<name>.<ext>` to `<id>.<ext>` as well
    - Make the wall thumbnails: `npm run thumbs` (writes `thumb-480.jpeg` and `thumb-960.jpeg` beside the photo, QUA-12); commit them with the piece
    - If the intake has an audio description: `intake/<name>.mp3` → `assets/art/<id>/audio.mp3`, plus one entry in `audio-data.js`
    - Append the new `id` to `window.HALLWAY_ORDER` at the bottom of `art-data.js`

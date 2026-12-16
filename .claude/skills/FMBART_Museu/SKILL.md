@@ -32,7 +32,8 @@ committed) and every file leaves it once used. When a run ends the tray is empty
 from `LEIA-ME.txt`. Any name the phone gave the file is fine; Claude names things.
 
 Supported: photos in jpeg, jpg, png, webp or tif; audio in mp3 (m4a, wav or ogg need converting,
-see the new-artwork reference). HEIC (iPhone) cannot be read: ask the owner to export it as JPEG.
+see the new-artwork reference). HEIC (iPhone) cannot be read from the tray: ask the owner to export
+it as JPEG, or to use the form (`Nova obra.cmd`), which reads HEIC.
 
 ## Start
 
@@ -51,5 +52,7 @@ see the new-artwork reference). HEIC (iPhone) cannot be read: ask the owner to e
 - Do not commit or push without the owner's yes on what will be committed (CLAUDE.md).
 - Do not leave anything in `intake/nova/`, and do not commit anything from it.
 - Do not edit or filter a photo beyond what `scripts/optimize.js` does. The painting is the painting.
+  The one exception is the crop and straighten the owner does or confirms in the form, including
+  one the form suggests (ART_GUIDE §7 asks for messy edges to be cropped). Never crop on your own.
 - Do not put family texts (dedications, gift files) anywhere tracked: `album/presentes/*` is
   gitignored on purpose, except `exemplo.md`.

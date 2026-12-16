@@ -213,7 +213,9 @@ async function snap(write) {
   if (write) fs.writeFileSync(artFile, src);
 }
 
-(async () => {
+module.exports = { propose }; // used by intake-draft.js
+
+if (require.main === module) (async () => {
   const args = process.argv.slice(2);
   if (args.includes("--audit")) return audit();
   if (args.includes("--snap")) return snap(args.includes("--write"));

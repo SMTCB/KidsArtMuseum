@@ -8,6 +8,7 @@
  *
  * Usage:  npm run thumbs          (only what is missing or older than its photo)
  *         npm run thumbs -- --all (regenerate everything)
+ *         node scripts/thumbs.js <id>  (only that artwork)
  */
 const sharp = require("sharp");
 const fs = require("fs");
@@ -16,10 +17,12 @@ const path = require("path");
 const SIZES = [480, 960];
 const dir = path.join(__dirname, "..", "assets", "art");
 const all = process.argv.includes("--all");
+const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 
 (async () => {
   let made = 0;
   for (const id of fs.readdirSync(dir)) {
+    if (only.length && !only.includes(id)) continue;
     const photo = path.join(dir, id, "photo.jpeg");
     if (!fs.existsSync(photo)) continue;
     for (const w of SIZES) {
