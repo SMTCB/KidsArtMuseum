@@ -13,6 +13,8 @@
  *   npm run album -- <album> --originais               which works have an original, then stop
  *   npm run album -- <album> --so livro                only livro.html and livro.epub (seconds: to look at first)
  *   npm run album -- <album> --so pdf                  only the PDFs (minutes: once the book is right)
+ *   npm run album -- <album> --formato 21x28           another page size in cm, into its own folder
+ *   python scripts/album-imagens.py <album>            every page as a JPEG, for printers that take no PDF
  *
  * A gift file (copy album/presentes/exemplo.md) picks the works and their order, and sets the
  * title, subtitle, dedication, an opening text and, per work, the title, technique, the child's
@@ -48,7 +50,7 @@ const root = path.join(__dirname, "..");
 const ORIGIN = "https://fmbart.vercel.app"; // same as scripts/build.js share pages
 
 // Page geometry, in mm. U is the mockup's unit: 1/100 of the trimmed page width.
-const BLEED = 3, TW = 210, TH = 297, PW = TW + 2 * BLEED, PH = TH + 2 * BLEED, U = TW / 100;
+const BLEED = 3;
 const MIN_DPI = 150;
 const ORIG_EXT = ["jpeg", "jpg", "png", "webp", "tif", "tiff", "JPEG", "JPG", "PNG"];
 const ORIG_PX = 6000; // longest side of an original in the PDF: a 3x detail at 150 dpi needs ~3800 px
@@ -63,11 +65,16 @@ const tiragem = Number(flag("--tiragem")) || 0;
 const lombada = Number(String(flag("--lombada") || "").replace(",", ".")) || 0;
 const dobra = Number(String(flag("--dobra") || "").replace(",", ".")) || BLEED;
 const so = flag("--so");
+// The trimmed page, A4 unless a printer's own size is asked for: --formato 21x28 (cm)
+const formato = flag("--formato");
+const [TW, TH] = formato ? formato.split("x").map((v) => Number(v.replace(",", ".")) * 10) : [210, 297];
+const PW = TW + 2 * BLEED, PH = TH + 2 * BLEED, U = TW / 100;
 const pdfs = so !== "livro", book = so !== "pdf";
 const bool = (name) => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
 const onlyList = bool("--lista"), checkOrig = bool("--originais");
 const [artistArg, yearArg] = args;
 const fail = (msg) => { console.error(msg); process.exit(1); };
+if (!(TW > 0 && TH > 0)) fail("--formato leva largura x altura em cm, por exemplo 21x28.");
 if (so && !["livro", "pdf"].includes(so)) fail('--so leva "livro" ou "pdf".');
 const fold = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
@@ -113,7 +120,7 @@ const years = yearArg || span(pieces.map((a) => a.year)), ages = span(pieces.map
 const bookTitle = (gift && gift.titulo) || artist;
 const bookSub = gift ? gift.subtitulo || years : `Obra completa · ${years}`;
 const slug = gift ? path.basename(giftFile, path.extname(giftFile)) : fold(`${artist}-${years}`).replace(/[^a-z0-9-]+/g, "-");
-const outDir = path.join(root, "album", "out", slug);
+const outDir = path.join(root, "album", "out", slug, formato || "");
 const coverPiece = gift && gift.capa ? pieces.find((a) => a.id === gift.capa) : pieces[0];
 if (!coverPiece) fail(`${path.basename(giftFile)}: a capa "${gift.capa}" tem de ser uma das obras do álbum.`);
 const daDo = (name) => (/a$/i.test(name) ? "da" : "do");
@@ -126,14 +133,14 @@ if (checkOrig) {
   process.exit(0);
 }
 
-// A gift file: front matter (titulo, subtitulo, capa), then "## Dedicatória", "## Abertura" and
+// A gift file: front matter (titulo, subtitulo, capa, capa-clara), then "## Dedicatória", "## Abertura" and
 // "## Obras" with one "### <id>" per work, holding "titulo:", "tecnica:", "frase:" and "- nota — pormenor" lines.
 function readGift(file) {
   const src = fs.readFileSync(file, "utf8").replace(/\r/g, "").replace(/<!--[\s\S]*?-->/g, "");
   const g = {}, fm = src.match(/^---\n([\s\S]*?)\n---\n?/);
   const unquote = (v) => v.trim().replace(/^"(.*)"$/, "$1").trim();
   for (const line of fm ? fm[1].split("\n") : []) {
-    const kv = line.replace(/\s+#.*$/, "").match(/^(\w+):\s*(.*)$/);
+    const kv = line.replace(/\s+#.*$/, "").match(/^([\w-]+):\s*(.*)$/);
     if (kv) g[kv[1]] = unquote(kv[2]);
   }
   const sections = {};
@@ -176,7 +183,7 @@ function qr(url, sizeMm) {
   return web ? `<a href="${url}" target="_blank" rel="noopener" aria-label="Abrir no museu">${svg}</a>` : svg;
 }
 let web = false;
-const how = () => (web ? "Toca no código para a abrir" : "Aponta a câmara do telemóvel");
+const how = () => (web ? "Toca no código para a abrir" : "Fotografa o código para a abrir");
 
 // A background crop of an image into a box of bw x bh mm, zoomed z times past "cover",
 // centred on a dot when it can be (clamped so the box never shows past the image's edge).
@@ -198,7 +205,14 @@ function crop(img, dot, bw, bh, z) {
 (async () => {
   const warn = [];
   for (const a of pieces) {
-    const orig = original(a.id);
+    let orig = original(a.id);
+    // An original shaped unlike the museum's photo was cropped for the museum (a signature taken
+    // off, say): the book prints what the museum shows, and the dots stay where they point
+    if (orig) {
+      const o = await sharp(orig).metadata(), side = (o.orientation || 1) >= 5;
+      const shape = side ? o.height / o.width : o.width / o.height;
+      if (Math.abs(shape / (a.w / a.h) - 1) > 0.02) orig = null;
+    }
     const file = orig ? await fromOriginal(orig, a.id) : path.join(root, a.src);
     const m = await sharp(file).metadata();
     const turned = (m.orientation || 1) >= 5;
@@ -241,6 +255,11 @@ function crop(img, dot, bw, bh, z) {
     const a = p.a;
     switch (p.kind) {
       case "exlibris":
+        // a gift without a written dedication leaves room to write one by hand
+        if (gift && !gift.dedicatoria.length)
+          return trim(`<div class="ex">DEDICATÓRIA</div><div class="rule"></div>
+            <div class="hand">Para</div><div class="line"></div><div class="gap"></div>
+            ${'<div class="line"></div>'.repeat(4)}<div class="hand from">De ${esc(artist)}</div>`, "exlibris");
         // a gift's dedication takes the place of the blank "belongs to" line
         return trim(`<div class="ex">EX · LIBRIS</div><div class="rule"></div>${gift && gift.dedicatoria.length
           ? `<div class="dedic">${gift.dedicatoria.map((p) => `<p>${lines(p)}</p>`).join("")}</div>`
@@ -263,13 +282,13 @@ function crop(img, dot, bw, bh, z) {
           ${gift ? gift.abertura.map((p) => `<p class="open">${lines(p)}</p>`).join("") : ""}`, "titlepage");
       case "index":
         return trim(`<h2>Obras</h2><div class="kick">${esc(artist)}${solo ? ` · ${ages} anos` : ""} · ${esc(years)}</div>
-          <ol class="${pieces.length > 11 ? "dense" : ""}">${pieces.map((x) =>
+          <ol class="${pieces.length > 16 ? "packed" : pieces.length > 11 ? "dense" : ""}">${pieces.map((x) =>
             `<li><span class="n">${two(x.cat)}</span><span class="t">${esc(x.title)}</span><span class="p">${x.page}</span></li>`).join("")}</ol>`, "index") + folio(n);
       case "entry":
         return trim(`<div class="cat">Cat. ${two(a.cat)}</div><h2>${esc(a.title)}</h2>
           <dl><dt>Artista</dt><dd>${esc(a.signature || a.artist)}</dd><dt>Idade</dt><dd>${a.age} anos</dd>
             <dt>Ano</dt><dd>${a.year}</dd>${a.medium ? `<dt>Técnica</dt><dd>${esc(a.medium)}</dd>` : ""}</dl>
-          ${a.quote ? `<blockquote>«${esc(a.quote)}»<small>${esc(a.artist)}, sobre esta obra</small></blockquote>` : ""}
+          ${a.quote ? `<blockquote>«${esc(a.quote)}»<small>Nota do artista · ${esc(a.artist)}</small></blockquote>` : ""}
           <div class="swatches">${a.palette.map((c) => `<i style="background:${c}"></i>`).join("")}</div>
           ${a.notes.length ? `<div class="kick">Repara em</div>` : ""}
           <ul class="notes">${a.notes.map((d) => `<li>${esc(d.label)}${d.detail ? `<em>${esc(d.detail)}</em>` : ""}</li>`).join("")}</ul>
@@ -310,9 +329,11 @@ function crop(img, dot, bw, bh, z) {
   }
 
   const css = fs.readFileSync(path.join(__dirname, "album.css"), "utf8");
-  const FIT = `/* An entry with a long title and many notes would push the QR onto the folio: shrink it until it fits */
+  const FIT = `/* An entry with a long title and many notes would push the QR onto the folio: put the notes
+   in two columns, then shrink the text until it fits */
 function fitPages() { for (const e of document.querySelectorAll(".entry")) {
   const over = () => e.querySelector(".qr").getBoundingClientRect().bottom - (e.getBoundingClientRect().bottom - parseFloat(getComputedStyle(e).paddingBottom)) > .5;
+  if (over()) e.classList.add("two");
   for (let f = 1; over() && f > .7; ) e.style.setProperty("--fit", f -= .04); }
   /* A one-line title that is too wide for its page (a long gift title on the cover) shrinks too */
   for (const e of document.querySelectorAll("[data-fit]")) {
@@ -321,13 +342,20 @@ function fitPages() { for (const e of document.querySelectorAll(".entry")) {
   const FONTS = `<style>${fontFaces()}</style>`;
   const doc = (title, body) => `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>${esc(title)}</title>
 ${FONTS}
-<style>:root{--u:${U}mm;--pw:${PW}mm;--ph:${PH}mm;--b:${BLEED}mm}${css}</style></head><body>${body}
+<style>:root{--u:${U}mm;--pw:${PW}mm;--ph:${PH}mm;--b:${BLEED}mm}${css}@page{size:${PW}mm ${PH}mm}</style></head><body>${body}
 <script>${FIT}document.fonts.ready.then(fitPages);</script></body></html>`;
 
   const chrome = pdfs && findChrome();
   const print = (htmlFile, pdfFile) => {
+    // Its own profile: with Chrome already open, a headless run on the default one hands the job to
+    // that window and exits without writing the PDF (the old file would stay, silently)
+    try { fs.rmSync(pdfFile, { force: true }); } catch (e) {
+      throw new Error(`Não consigo substituir ${path.relative(root, pdfFile)}: está aberto noutro programa. Fecha-o e tenta outra vez.`);
+    }
     execFileSync(chrome, ["--headless", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
+      `--user-data-dir=${path.join(require("os").tmpdir(), "fmbart-chrome-print")}`,
       "--virtual-time-budget=30000", `--print-to-pdf=${pdfFile}`, pathToFileURL(htmlFile).href], { stdio: "ignore" });
+    if (!fs.existsSync(pdfFile)) throw new Error(`O Chrome não gravou ${path.relative(root, pdfFile)}. Fecha o Chrome/Edge e tenta outra vez.`);
     console.log(`  ${path.relative(root, pdfFile)}  ${(fs.statSync(pdfFile).size / 1048576).toFixed(1)} MB`);
   };
 
@@ -350,7 +378,9 @@ ${FONTS}
   const back = (at = "") => `<div class="trim"${at}><div class="plaque" style="top:${num(14 * U + 1.6 * U + cw / cr / 2)}mm">${qr(solo ? `${ORIGIN}/#/${encodeURIComponent(artist)}` : `${ORIGIN}/`, 20 * U)}
     <div class="say">${solo ? `A sala ${daDo(artist)} ${esc(artist)}` : "O museu"}</div><div class="how">${how()}</div></div>
     <div class="line">Museu de arte de criança · fotografias sem retoque</div><div class="mark">FMB · ART</div></div>`;
-  const cover = () => `<section class="page cover">${front()}</section>`;
+  // "capa-clara: sim" in a gift file: linen instead of the dark cloth
+  const cloth = gift && fold(gift["capa-clara"] || "") === "sim" ? "page cover light" : "page cover";
+  const cover = () => `<section class="${cloth}">${front()}</section>`;
   if (pdfs) {
     fs.writeFileSync(path.join(outDir, "capa.html"), doc(`${bookTitle} · Capa`, cover()));
     print(path.join(outDir, "capa.html"), path.join(outDir, "capa.pdf"));
@@ -360,7 +390,7 @@ ${FONTS}
     const SW = num(2 * dobra + 2 * TW + spine), SH = num(2 * dobra + TH);
     const at = (x) => ` style="left:${num(x)}mm;top:${num(dobra)}mm"`;
     const spread = `<style>@page { size: ${SW}mm ${SH}mm; }</style>
-      <section class="page cover spread" style="width:${SW}mm;height:${SH}mm">${back(at(dobra))}
+      <section class="${cloth} spread" style="width:${SW}mm;height:${SH}mm">${back(at(dobra))}
       <div class="spine" style="left:${num(dobra + TW)}mm;top:${num(dobra)}mm;width:${spine}mm">${spine >= SPINE_TEXT
         ? `<span><i>${esc(bookTitle)}</i>FMB · ART</span>` : ""}</div>${front(at(dobra + TW + spine))}</section>`;
     fs.writeFileSync(path.join(outDir, "capa-aberta.html"), doc(`${bookTitle} · Capa aberta`, spread));
@@ -385,7 +415,7 @@ ${FONTS}
     const board = `<section class="page k-endpaper"></section>`; // the inside of the cover
     const leaves = [leaf(cover(), true), leaf(board, true),
       ...plan.map((p, i) => leaf(`<section class="page k-${p.kind} ${(i + 1) % 2 ? "recto" : "verso"}">${render(p, i + 1, 0)}</section>`)),
-      leaf(board, true), leaf(`<section class="page cover">${back()}</section>`, true)];
+      leaf(board, true), leaf(`<section class="${cloth}">${back()}</section>`, true)];
     const lib = (f) => fs.readFileSync(f, "utf8").replace(/<\/script/gi, "<\\/script");
     const livro = `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(bookTitle)} · ${esc(bookSub)}</title>
@@ -410,7 +440,7 @@ ${lib(path.join(__dirname, "album-livro.js"))}</script></body></html>`;
     const epubCss = `${fontFaces(fontFiles)}\n:root{--u:${U}mm;--pw:${PW}mm;--ph:${PH}mm;--b:${BLEED}mm}${css}`;
     const sheets = [cover(), board,
       ...plan.map((p, i) => `<section class="page k-${p.kind} ${(i + 1) % 2 ? "recto" : "verso"}">${render(p, i + 1, 0)}</section>`),
-      board, `<section class="page cover">${back()}</section>`];
+      board, `<section class="${cloth}">${back()}</section>`];
     const toc = [{ label: "Capa", i: 0 }, { label: "Índice", i: plan.findIndex((p) => p.kind === "index") + 2 },
       ...pieces.map((a) => ({ label: `${two(a.cat)}  ${a.title}`, i: a.page + 1 })),
       { label: "As cores", i: plan.findIndex((p) => p.kind === "colours") + 2 }];

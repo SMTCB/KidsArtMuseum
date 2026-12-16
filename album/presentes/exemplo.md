@@ -2,6 +2,7 @@
 titulo: "Para os Avós"        # grande, na capa e na página de título
 subtitulo: "Natal · 2026"     # pequeno, por baixo do título
 capa: miro                    # a obra da capa (um dos ids abaixo); sem isto, é a primeira
+capa-clara: nao               # "sim" faz a capa em linho claro; sem isto, pano escuro
 ---
 
 <!--
@@ -23,14 +24,14 @@ Com um abraço muito grande.
 
 ## Abertura
 <!-- Opcional. Um parágrafo curto na página de título. -->
-Os desenhos deste livro estão no museu e mexem: em cada obra há um código para apontar a câmara do telemóvel.
+Os desenhos deste livro estão no museu e mexem: em cada obra há um código para fotografar com o telemóvel.
 
 ## Obras
 <!--
 Uma secção "### <id>" por obra, pela ordem do livro. Dentro, tudo é opcional:
   titulo:  muda o título da obra
   tecnica: por exemplo "Guache sobre papel"
-  frase:   o que a criança disse sobre a obra (sai entre aspas)
+  frase:   o que a criança disse sobre a obra (sai entre aspas, como "Nota do artista")
   - nota — pormenor     substitui a lista "Repara em" (o pormenor é opcional)
 -->
 

@@ -264,12 +264,12 @@
     <h2>${a.title}</h2>
     <dl><dt>Artista</dt><dd>${a.signature || a.artist}</dd><dt>Idade</dt><dd>${a.age} anos</dd>
         <dt>Ano</dt><dd>${a.year}</dd><dt>Técnica</dt><dd>${a.medium || "Guache sobre papel"}</dd></dl>
-    <blockquote>«Ele é vermelho porque está zangado, mas só um bocadinho.»<small>O Miguel, sobre esta obra · exemplo</small></blockquote>
+    <blockquote>«Ele é vermelho porque está zangado, mas só um bocadinho.»<small>Nota do artista · Miguel · exemplo</small></blockquote>
     <div class="swatches">${a.palette.map(c => `<i style="background:${c}"></i>`).join("")}</div>
     <div class="kick">Repara em</div>
     <ul class="notes">${a.dots.map(d => `<li>${d.label}</li>`).join("")}</ul>
     <div class="qr"><div class="code" id="qrPiece"></div>
-      <div><div class="say">Esta obra mexe.</div><div class="how">Aponta a câmara do telemóvel</div></div></div>
+      <div><div class="say">Esta obra mexe.</div><div class="how">Fotografa o código para a abrir</div></div></div>
     <div class="folio">${8 + ai * 2}</div>`;
   qr(document.getElementById("qrPiece"), `${origin}/#/${a.artist}/${a.id}`);
 
